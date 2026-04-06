@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ABSOLUTE 영어 | 수능특강 라이트 단어 퀴즈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a40;
+    --accent: #4f46e5;
+    --accent2: #7c3aed;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #f0f0f8;
+    --muted: #6b7280;
+    --pill: #1e1e2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── 헤더 ── */
+  .header {
+    background: linear-gradient(135deg, #0d0d1a 0%, #1a0a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #818cf8, #c084fc, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header-sub {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 1px;
+  }
+
+  /* ── 스크린 ── */
+  .screen { display: none; padding: 20px 16px; max-width: 600px; margin: 0 auto; }
+  .screen.active { display: block; }
+
+  /* ── 홈 화면 ── */
+  .home-hero {
+    text-align: center;
+    padding: 32px 0 24px;
+  }
+  .home-title {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .home-title span { color: #818cf8; }
+  .home-desc { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 24px 0;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #818cf8;
+    line-height: 1;
+  }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .quiz-type-grid {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .type-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .type-card:active { transform: scale(0.98); }
+  .type-card.selected {
+    border-color: var(--accent);
+    background: #1a1a35;
+  }
+  .type-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .type-icon.a { background: linear-gradient(135deg, #4f46e5, #7c3aed); }
+  .type-icon.b { background: linear-gradient(135deg, #0891b2, #0d9488); }
+  .type-icon.c { background: linear-gradient(135deg, #d97706, #dc2626); }
+  .type-info { flex: 1; }
+  .type-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+  .type-desc { font-size: 12px; color: var(--muted); }
+  .type-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+  .type-card.selected .type-check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .count-select {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .count-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 10px 18px;
+    font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .count-btn.selected {
+    border-color: var(--accent);
+    background: #1a1a35;
+    color: #818cf8;
+    font-weight: 700;
+  }
+
+  .start-btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    margin-bottom: 12px;
+  }
+  .start-btn:active { transform: scale(0.98); opacity: 0.9; }
+  .start-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .retry-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    background: transparent;
+    border: 2px solid #ef4444;
+    color: #ef4444;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    margin-bottom: 24px;
+  }
+  .retry-btn:active { transform: scale(0.98); }
+  .retry-btn.hidden { display: none; }
+
+  /* ── 퀴즈 화면 ── */
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .back-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .quiz-progress-wrap { flex: 1; }
+  .quiz-progress-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .quiz-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--pill);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .unit-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #1e1e3f;
+    border: 1px solid #3a3a6a;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #818cf8;
+    margin-bottom: 16px;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px 22px;
+    margin-bottom: 20px;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--gold));
+  }
+  .question-text {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .question-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .synonym-list {
+    font-size: 13px;
+    color: #a5b4fc;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .choices-grid {
+    display: grid;
+    gap: 10px;
+  }
+  .choice-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    padding: 16px 18px;
+    font-size: 14px;
+    font-family: 'Noto Sans KR', sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1.5;
+    word-break: break-word;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .choice-btn:active:not(:disabled) { transform: scale(0.98); }
+  .choice-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'Space Mono', monospace;
+  }
+  .choice-btn.correct {
+    border-color: var(--green);
+    background: #052e16;
+  }
+  .choice-btn.correct .choice-num { background: var(--green); color: white; }
+  .choice-btn.wrong {
+    border-color: var(--red);
+    background: #1f0a0a;
+    opacity: 0.7;
+  }
+  .choice-btn.wrong .choice-num { background: var(--red); color: white; }
+  .choice-btn:disabled { cursor: default; }
+
+  .feedback-bar {
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  .feedback-bar.show { display: flex; }
+  .feedback-bar.ok { background: #052e16; border: 1px solid var(--green); color: var(--green); }
+  .feedback-bar.ng { background: #1f0a0a; border: 1px solid var(--red); color: var(--red); }
+  .feedback-answer { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+  .next-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    margin-top: 14px;
+    display: none;
+  }
+  .next-btn.show { display: block; }
+  .next-btn:active { opacity: 0.9; }
+
+  /* ── 결과 화면 ── */
+  .result-hero {
+    text-align: center;
+    padding: 32px 0 28px;
+  }
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) 0%, var(--accent2) var(--pct), var(--border) var(--pct));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .score-inner {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-pct {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    line-height: 1;
+    color: #818cf8;
+  }
+  .score-label { font-size: 10px; color: var(--muted); }
+  .result-title { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+  .result-sub { color: var(--muted); font-size: 13px; }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 24px 0;
+  }
+  .result-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .result-stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+  }
+  .result-stat-num.green { color: var(--green); }
+  .result-stat-num.red { color: var(--red); }
+  .result-stat-num.gold { color: var(--gold); }
+  .result-stat-label { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .wrong-list-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ef4444;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .wrong-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+  }
+  .wrong-word { font-weight: 700; font-size: 15px; }
+  .wrong-detail { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .wrong-synonyms { font-size: 11px; color: #a5b4fc; margin-top: 3px; font-style: italic; }
+
+  .result-btns { display: grid; gap: 10px; margin-top: 24px; }
+  .result-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Noto Sans KR', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    letter-spacing: 0.5px;
+  }
+  .result-btn:active { transform: scale(0.98); }
+  .result-btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: white; }
+  .result-btn.secondary { background: #1a0a0a; border: 2px solid var(--red); color: var(--red); }
+  .result-btn.ghost { background: var(--card); border: 2px solid var(--border); color: var(--text); }
+
+  /* ── 푸터 ── */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── 애니메이션 ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .screen.active { animation: slideUp 0.3s ease; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+  }
+  .question-card.new { animation: pulse 0.3s ease; }
+
+  .bookmark-indicator {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<div class="header">
+  <div class="header-brand">ABSOLUTE 영어</div>
+  <div class="header-sub">수능특강 라이트 · 단어 퀴즈</div>
+</div>
+
+<!-- ① 홈 화면 -->
+<div class="screen active" id="screen-home">
+  <div class="home-hero">
+    <div class="home-title">단어 퀴즈<br><span>마스터하기</span></div>
+    <div class="home-desc">수능특강 라이트 전범위 단어를<br>세 가지 유형으로 완벽 정복하세요</div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" id="total-count">157</div>
+      <div class="stat-label">전체 단어</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="wrong-count-home" style="color:#ef4444">0</div>
+      <div class="stat-label">오답 단어</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="unit-count">9</div>
+      <div class="stat-label">학습 강</div>
+    </div>
+  </div>
+
+  <div class="section-title">퀴즈 유형 선택</div>
+  <div class="quiz-type-grid">
+    <div class="type-card selected" data-type="A" onclick="toggleType(this)">
+      <div class="type-icon a">📖</div>
+      <div class="type-info">
+        <div class="type-name">Type A · 뜻 → 단어</div>
+        <div class="type-desc">한글 뜻을 보고 영단어를 찾는 유형</div>
+      </div>
+      <div class="type-check">✓</div>
+    </div>
+    <div class="type-card selected" data-type="B" onclick="toggleType(this)">
+      <div class="type-icon b">🔤</div>
+      <div class="type-info">
+        <div class="type-name">Type B · 단어 → 뜻</div>
+        <div class="type-desc">영단어를 보고 한글 뜻을 찾는 유형</div>
+      </div>
+      <div class="type-check">✓</div>
+    </div>
+    <div class="type-card selected" data-type="C" onclick="toggleType(this)">
+      <div class="type-icon c">🔁</div>
+      <div class="type-info">
+        <div class="type-name">Type C · 유사어 → 뜻</div>
+        <div class="type-desc">동의어를 보고 한글 뜻을 찾는 유형</div>
+      </div>
+      <div class="type-check">✓</div>
+    </div>
+  </div>
+
+  <div class="section-title">문제 수</div>
+  <div class="count-select">
+    <button class="count-btn" onclick="selectCount(this, 10)">10문제</button>
+    <button class="count-btn selected" onclick="selectCount(this, 20)">20문제</button>
+    <button class="count-btn" onclick="selectCount(this, 30)">30문제</button>
+    <button class="count-btn" onclick="selectCount(this, 0)">전체</button>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz(false)">🚀 퀴즈 시작</button>
+  <button class="retry-btn hidden" id="retry-btn" onclick="startQuiz(true)">❌ 오답 재시험 (<span id="retry-count">0</span>문제)</button>
+
+  <div class="footer">ABSOLUTE 영어 - 결과로 증명하는 압도적 실력</div>
+</div>
+
+<!-- ② 퀴즈 화면 -->
+<div class="screen" id="screen-quiz">
+  <div class="quiz-header">
+    <button class="back-btn" onclick="goHome()">←</button>
+    <div class="quiz-progress-wrap">
+      <div class="quiz-progress-label">
+        <span id="q-label">문제 1 / 20</span>
+        <span id="score-label">맞춤: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-type-badge" id="type-badge">📖 Type A</div>
+  <div class="unit-badge" id="unit-badge">📌 강-번호</div>
+
+  <div class="question-card" id="question-card">
+    <div>
+      <div class="question-text" id="question-text">—</div>
+      <div class="question-hint" id="question-hint"></div>
+      <div class="synonym-list" id="synonym-display"></div>
+    </div>
+    <div class="bookmark-indicator" id="bookmark-icon" style="display:none">🔖</div>
+  </div>
+
+  <div class="choices-grid" id="choices-grid"></div>
+
+  <div class="feedback-bar" id="feedback-bar">
+    <span id="feedback-emoji">✅</span>
+    <div>
+      <div id="feedback-text">정답!</div>
+      <div class="feedback-answer" id="feedback-answer"></div>
+    </div>
+  </div>
+
+  <button class="next-btn" id="next-btn" onclick="nextQuestion()">다음 문제 →</button>
+
+  <div class="footer" style="margin-top:24px">ABSOLUTE 영어 - 결과로 증명하는 압도적 실력</div>
+</div>
+
+<!-- ③ 결과 화면 -->
+<div class="screen" id="screen-result">
+  <div class="result-hero">
+    <div class="score-circle" id="score-circle">
+      <div class="score-inner">
+        <div class="score-pct" id="score-pct">0%</div>
+        <div class="score-label">정답률</div>
+      </div>
+    </div>
+    <div class="result-title" id="result-title">퀴즈 완료!</div>
+    <div class="result-sub" id="result-sub">결과를 확인하세요</div>
+  </div>
+
+  <div class="result-stats">
+    <div class="result-stat">
+      <div class="result-stat-num green" id="r-correct">0</div>
+      <div class="result-stat-label">정답</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-num red" id="r-wrong">0</div>
+      <div class="result-stat-label">오답</div>
+    </div>
+    <div class="result-stat">
+      <div class="result-stat-num gold" id="r-total">0</div>
+      <div class="result-stat-label">전체</div>
+    </div>
+  </div>
+
+  <div id="wrong-section">
+    <div class="wrong-list-title">❌ 오답 노트</div>
+    <div id="wrong-list"></div>
+  </div>
+
+  <div class="result-btns">
+    <button class="result-btn secondary" id="retry-result-btn" onclick="startQuiz(true)">❌ 오답만 다시 풀기</button>
+    <button class="result-btn primary" onclick="startQuiz(false)">🔀 새 퀴즈 시작</button>
+    <button class="result-btn ghost" onclick="goHome()">🏠 홈으로</button>
+  </div>
+
+  <div class="footer">ABSOLUTE 영어 - 결과로 증명하는 압도적 실력</div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// 단어 데이터 (수능특강 라이트)
+// ══════════════════════════════════════
+const RAW_WORDS = [{"unit":"8-1","word":"nutrient","meaning":"영양분, 영양소","synonyms":"nourishment"},{"unit":"8-1","word":"invade","meaning":"침입하다","synonyms":"attack, enter, intrude"},{"unit":"8-1","word":"immune","meaning":"면역의","synonyms":"resistant"},{"unit":"8-1","word":"deficient","meaning":"부족한","synonyms":"lacking, inadequate, insufficient"},{"unit":"8-1","word":"crucial","meaning":"아주 중요한, 중대한","synonyms":"vital, essential, critical"},{"unit":"8-1","word":"cognitively","meaning":"인지적으로","synonyms":"mentally, intellectually"},{"unit":"8-1","word":"absorb","meaning":"흡수하다","synonyms":"take in, soak up, assimilate"},{"unit":"8-2","word":"consumption","meaning":"소비","synonyms":"spending, expenditure"},{"unit":"8-2","word":"investor","meaning":"투자자","synonyms":"speculator, financier, shareholder"},{"unit":"8-2","word":"bury","meaning":"묻다","synonyms":"hide, conceal, inter"},{"unit":"8-2","word":"strategically","meaning":"전략적으로","synonyms":"deliberately, intentionally, calculatedly"},{"unit":"8-3","word":"associated","meaning":"관련된","synonyms":"related, linked, connected"},{"unit":"8-3","word":"trivial-sounding","meaning":"사소해 보이는","synonyms":"minor, insignificant, negligible"},{"unit":"8-3","word":"effectively","meaning":"사실상, 실제로","synonyms":"practically, virtually, actually"},{"unit":"8-3","word":"in silos","meaning":"따로따로, 별개로","synonyms":"separately, independently, in isolation"},{"unit":"8-4","word":"get in the way of","meaning":"방해되다","synonyms":"hinder, obstruct, impede"},{"unit":"8-4","word":"stereotype","meaning":"고정관념","synonyms":"fixed idea, preconception, cliché"},{"unit":"8-4","word":"perceive","meaning":"인식하다","synonyms":"notice, discern, recognize"},{"unit":"8-4","word":"correspond to","meaning":"~과 일치하다","synonyms":"match, agree with"},{"unit":"8-4","word":"layperson","meaning":"비전문가","synonyms":"non-expert, amateur, ordinary person"},{"unit":"9-1","word":"concrete","meaning":"구체적인, 실질적인","synonyms":"tangible, definite"},{"unit":"9-1","word":"reinforce","meaning":"강화하다","synonyms":"strengthen, intensify"},{"unit":"9-1","word":"essentially","meaning":"본질적으로, 근본적으로","synonyms":"fundamentally, primarily"},{"unit":"9-1","word":"exclusive","meaning":"배타적인","synonyms":"restrictive, segregated"},{"unit":"9-1","word":"consequence","meaning":"결과","synonyms":"outcome, result"},{"unit":"9-2","word":"discrimination","meaning":"차별","synonyms":"prejudice, unfairness"},{"unit":"9-2","word":"bias","meaning":"편향, 편향되게 하다","synonyms":"prejudice, partiality"},{"unit":"9-2","word":"loop","meaning":"순환","synonyms":"circuit, process"},{"unit":"9-2","word":"emerge","meaning":"생겨나다","synonyms":"appear, arise"},{"unit":"9-2","word":"bigotry","meaning":"편협(한 행위)","synonyms":"intolerance, prejudice"},{"unit":"9-3","word":"deficiency","meaning":"결핍","synonyms":"shortage, lack"},{"unit":"9-3","word":"impair","meaning":"손상하다","synonyms":"damage, harm"},{"unit":"9-3","word":"inhibit","meaning":"억제하다","synonyms":"suppress, restrain"},{"unit":"9-3","word":"nuisance","meaning":"불편함","synonyms":"annoyance, trouble"},{"unit":"9-3","word":"vulnerability","meaning":"취약성","synonyms":"susceptibility, weakness"},{"unit":"9-4","word":"fundamental","meaning":"기본적인, 근본적인","synonyms":"essential, basic"},{"unit":"9-4","word":"rural","meaning":"시골의","synonyms":"rustic, countryside"},{"unit":"9-4","word":"cognition","meaning":"인지","synonyms":"awareness, perception"},{"unit":"9-4","word":"roam","meaning":"돌아다니다","synonyms":"wander"},{"unit":"5-1","word":"crucial","meaning":"매우 중요한","synonyms":"vital, essential, critical"},{"unit":"5-1","word":"disturbance","meaning":"교란, 방해","synonyms":"disruption, interference, agitation"},{"unit":"5-1","word":"forage","meaning":"먹이를 찾아다니다","synonyms":"search, hunt, seek"},{"unit":"5-1","word":"artificial","meaning":"인위적인, 인공의","synonyms":"synthetic, man-made, unnatural"},{"unit":"5-1","word":"identify","meaning":"파악하다","synonyms":"determine, ascertain"},{"unit":"5-1","word":"predator","meaning":"포식자","synonyms":"hunter, killer, carnivorous animal"},{"unit":"5-1","word":"prey","meaning":"먹이","synonyms":"quarry, victim, catch"},{"unit":"5-2","word":"intuitive","meaning":"직관적인","synonyms":"instinctive, automatic, spontaneous"},{"unit":"5-2","word":"neutralize","meaning":"무력화시키다","synonyms":"deactivate, counteract, nullify"},{"unit":"5-2","word":"immune","meaning":"면역의","synonyms":"resistant, protected, self-defensive"},{"unit":"5-2","word":"detect","meaning":"감지하다","synonyms":"sense, perceive, discover"},{"unit":"5-2","word":"breakthrough","meaning":"획기적인 발견","synonyms":"discovery, innovation"},{"unit":"5-3","word":"trainee","meaning":"훈련생","synonyms":"apprentice, probationer, novice"},{"unit":"5-3","word":"assign","meaning":"배정하다","synonyms":"allocate, distribute, designate"},{"unit":"5-3","word":"attraction","meaning":"매력","synonyms":"appeal, pull, fascination"},{"unit":"5-3","word":"engage in","meaning":"~을 하다, ~에 관여하다","synonyms":"partake in, participate in, undertake"},{"unit":"5-3","word":"likelihood","meaning":"가능성","synonyms":"probability, chance, possibility"},{"unit":"5-4","word":"sweaty","meaning":"땀이 나는","synonyms":"perspiring, damp, clammy"},{"unit":"5-4","word":"induce","meaning":"유발하다","synonyms":"cause, trigger, generate"},{"unit":"5-4","word":"flushed","meaning":"얼굴이 달아오른","synonyms":"reddened, crimson, blushing"},{"unit":"5-4","word":"distress","meaning":"디스트레스, 고통","synonyms":"anxiety, misery, suffering"},{"unit":"5-4","word":"euphoria","meaning":"행복감","synonyms":"joy, elation, bliss"},{"unit":"7-1","word":"drop out of school","meaning":"중퇴하다","synonyms":"quit school, abandon studies, leave school"},{"unit":"7-1","word":"diverse","meaning":"다양한","synonyms":"various, varied, manifold"},{"unit":"7-1","word":"pursue","meaning":"추구하다","synonyms":"seek, chase, follow"},{"unit":"7-1","word":"release","meaning":"발매하다","synonyms":"issue, publish, launch"},{"unit":"7-2","word":"rear","meaning":"기르다, 양육하다","synonyms":"raise, nurture, bring up"},{"unit":"7-2","word":"enormous","meaning":"엄청난","synonyms":"huge, immense, gigantic"},{"unit":"7-2","word":"approximately","meaning":"대략","synonyms":"around, roughly, nearly"},{"unit":"7-3","word":"elegant","meaning":"(과학적으로) 정밀한","synonyms":"sophisticated, refined"},{"unit":"7-3","word":"deceive","meaning":"속이다","synonyms":"trick, mislead, fool"},{"unit":"7-3","word":"considerable","meaning":"상당한","synonyms":"substantial, significant, immense"},{"unit":"7-4","word":"take a leap","meaning":"도약하다","synonyms":"make a jump, advance, progress"},{"unit":"7-4","word":"intently","meaning":"열심히, 집중하여","synonyms":"keenly, closely, attentively"},{"unit":"7-4","word":"behold","meaning":"보다, 주시하다","synonyms":"view, observe, see"},{"unit":"3-1","word":"mess around","meaning":"어슬렁거리다, 빈둥거리다","synonyms":"dawdle, trifle, hang around"},{"unit":"3-1","word":"wander","meaning":"헤매다, 돌아다니다","synonyms":"roam, stroll, meander"},{"unit":"3-2","word":"invaluable","meaning":"매우 소중한","synonyms":"priceless, precious, essential"},{"unit":"3-2","word":"frivolous","meaning":"하찮은","synonyms":"trivial, petty, superficial"},{"unit":"3-2","word":"par for the course","meaning":"당연한","synonyms":"typical, usual, expected"},{"unit":"3-2","word":"espouse","meaning":"옹호하다","synonyms":"advocate, support, champion"},{"unit":"3-2","word":"burnout","meaning":"번아웃, 극심한 피로","synonyms":"exhaustion, collapse, fatigue"},{"unit":"3-2","word":"breakthrough","meaning":"획기적 발견, 새발견","synonyms":"discovery, innovation"},{"unit":"3-3","word":"greedy","meaning":"탐욕스러운","synonyms":"avaricious, covetous, grasping"},{"unit":"3-3","word":"embrace","meaning":"받아들이다","synonyms":"welcome, accept, adopt"},{"unit":"3-3","word":"critic","meaning":"비판자","synonyms":"reviewer, faultfinder, detractor"},{"unit":"3-3","word":"craze","meaning":"열풍, 대유행","synonyms":"fashion, trend, fad"},{"unit":"3-3","word":"cash in","meaning":"돈을 벌어들이다","synonyms":"profit"},{"unit":"3-4","word":"spiritual","meaning":"영적인","synonyms":"psychic, ethereal"},{"unit":"3-4","word":"specifically","meaning":"구체적으로 말하면","synonyms":"particularly, precisely, exactly"},{"unit":"3-4","word":"religious","meaning":"종교적인","synonyms":"devout, pious, theological"},{"unit":"3-4","word":"intervention","meaning":"개입, 조치","synonyms":"measure, action, mediation"},{"unit":"3-4","word":"inherently","meaning":"본질적으로","synonyms":"fundamentally, intrinsically, essentially"},{"unit":"3-4","word":"induce","meaning":"유도하다","synonyms":"cause, prompt, generate"},{"unit":"4-1","word":"obstacle","meaning":"장애물","synonyms":"impediment, hindrance"},{"unit":"4-1","word":"revive","meaning":"소생시키다","synonyms":"resuscitate, restore"},{"unit":"4-1","word":"markedly","meaning":"현저하게","synonyms":"noticeably, significantly"},{"unit":"4-1","word":"acquire","meaning":"습득하다","synonyms":"gain, obtain"},{"unit":"4-1","word":"evade","meaning":"피하다","synonyms":"avoid, bypass"},{"unit":"4-1","word":"decompress","meaning":"압박을 줄이다","synonyms":"alleviate, relieve"},{"unit":"4-2","word":"burden","meaning":"부담","synonyms":"responsibility, liability"},{"unit":"4-2","word":"disproportionately","meaning":"불균형적으로","synonyms":"excessively, unduly"},{"unit":"4-2","word":"legally","meaning":"법적으로","synonyms":"lawfully, legitimately"},{"unit":"4-2","word":"price-sensitive","meaning":"가격에 민감한","synonyms":"elastic, price-conscious"},{"unit":"4-2","word":"shrink","meaning":"줄어들다","synonyms":"decrease, lessen"},{"unit":"4-3","word":"infinite","meaning":"무한한","synonyms":"boundless, endless"},{"unit":"4-3","word":"enlightenment","meaning":"깨우침","synonyms":"insight"},{"unit":"4-3","word":"empathy","meaning":"공감","synonyms":"compassion, sympathy"},{"unit":"4-4","word":"inject","meaning":"주입하다","synonyms":"infuse, introduce"},{"unit":"4-4","word":"significance","meaning":"중요성","synonyms":"importance, consequence"},{"unit":"4-4","word":"resist","meaning":"저항하다","synonyms":"oppose, defy"},{"unit":"4-4","word":"furnish","meaning":"제공하다","synonyms":"provide, supply"},{"unit":"4-4","word":"appreciate","meaning":"이해하다","synonyms":"recognize, acknowledge"},{"unit":"4-4","word":"plausibility","meaning":"타당성, 그럴듯함","synonyms":"credibility, believability"},{"unit":"1-1","word":"recently","meaning":"최근에","synonyms":"just"},{"unit":"1-1","word":"update","meaning":"갱신하다","synonyms":"refresh, revise"},{"unit":"1-1","word":"restoration","meaning":"복구","synonyms":"renewal, rebuilding, renovation"},{"unit":"1-1","word":"interior","meaning":"내부","synonyms":"inside, inner part"},{"unit":"1-1","word":"informative","meaning":"유용한 정보를 주는","synonyms":"educational, instructive, enlightening"},{"unit":"1-1","word":"currently","meaning":"현재","synonyms":"presently, now"},{"unit":"1-1","word":"confusion","meaning":"혼란","synonyms":"bafflement, perplexion, disorientation"},{"unit":"1-1","word":"accurately","meaning":"정확하게","synonyms":"precisely, exactly, correctly"},{"unit":"1-2","word":"ban","meaning":"금지하다","synonyms":"prohibit, forbid, exclude"},{"unit":"1-2","word":"unfair","meaning":"불공평한","synonyms":"unjust, prejudiced, discriminatory"},{"unit":"1-2","word":"solution","meaning":"해결책","synonyms":"answer, remedy, resolution"},{"unit":"1-2","word":"reconsider","meaning":"재고하다","synonyms":"review, re-evaluate, think over"},{"unit":"1-3","word":"assistance","meaning":"도움","synonyms":"help, aid, support"},{"unit":"1-3","word":"appreciate","meaning":"감사하다, 고마워하다","synonyms":"value"},{"unit":"1-3","word":"submit","meaning":"제출하다","synonyms":"present"},{"unit":"1-4","word":"sustainability","meaning":"지속가능성","synonyms":"endurance, viability, persistence"},{"unit":"1-4","word":"recommendation","meaning":"추천","synonyms":"suggestion, proposal"},{"unit":"1-4","word":"innovative","meaning":"혁신적인","synonyms":"new, original, groundbreaking"},{"unit":"1-4","word":"informative","meaning":"유용한, 정보를 주는","synonyms":"educational, instructive, illuminating"},{"unit":"1-4","word":"engaging","meaning":"흥미로운, 마음을 끄는","synonyms":"appealing, captivating, interesting"},{"unit":"1-4","word":"current","meaning":"현재의","synonyms":"present, contemporary, existing"},{"unit":"1-4","word":"additional","meaning":"추가의","synonyms":"extra, supplementary"},{"unit":"2-1","word":"trap","meaning":"가두다, 옭아매다","synonyms":"confine, enclose, cage"},{"unit":"2-1","word":"dread","meaning":"두려움","synonyms":"fear, terror, horror"},{"unit":"2-1","word":"twist","meaning":"뒤틀리다","synonyms":"knot, churn, contort"},{"unit":"2-1","word":"tremble","meaning":"떨다, 흔들리다","synonyms":"shake, quiver, shiver"},{"unit":"2-1","word":"freeze","meaning":"얼어붙게 하다","synonyms":"paralyze, immobilize, stiffen"},{"unit":"2-1","word":"regular","meaning":"평상시의, 보통의","synonyms":"usual, ordinary, customary"},{"unit":"2-2","word":"embarrassed","meaning":"쑥스러운, 어색한","synonyms":"ashamed, mortified, shy"},{"unit":"2-2","word":"loyal","meaning":"충성스러운","synonyms":"devoted, faithful, staunch"},{"unit":"2-2","word":"glance at","meaning":"~을 힐끗 보다","synonyms":"peek at, glimpse at"},{"unit":"2-3","word":"chill","meaning":"오싹함","synonyms":"shiver, coldness, fright"},{"unit":"2-3","word":"gentle","meaning":"부드러운","synonyms":"mild, soft, light"},{"unit":"2-3","word":"nearby","meaning":"가까이서","synonyms":"close, close by, around"},{"unit":"2-3","word":"twig","meaning":"작은 나뭇가지","synonyms":"sprig, stem, branch"},{"unit":"2-4","word":"horizon","meaning":"수평선","synonyms":"skyline, boundary"},{"unit":"2-4","word":"unmistakable","meaning":"확연한, 틀림없는","synonyms":"definite, obvious, evident"},{"unit":"2-4","word":"uniquely","meaning":"독특하게","synonyms":"distinctively, exceptionally, singularly"},{"unit":"2-4","word":"streamlined","meaning":"유선형의","synonyms":"sleek, aerodynamic, efficient"},{"unit":"2-4","word":"shadowy","meaning":"어슴푸레한, 그림자 같은","synonyms":"dim, vague, indistinct"},{"unit":"2-4","word":"metallic","meaning":"금속성의","synonyms":"tinny, steely, resonant"},{"unit":"2-4","word":"enormous","meaning":"거대한","synonyms":"gigantic, immense, massive"},{"unit":"2-4","word":"emerge","meaning":"나타나다, 드러나다","synonyms":"appear, surface, rise"},{"unit":"2-4","word":"effortlessly","meaning":"힘들이지 않고","synonyms":"easily, smoothly, gracefully"}];
+
+// ── 상태 ──
+let WORDS = [];
+let quizQueue = [];
+let currentIdx = 0;
+let correctCount = 0;
+let wrongWords = [];
+let selectedTypes = new Set(['A','B','C']);
+let selectedCount = 20;
+let isRetryMode = false;
+
+// ── 초기화 ──
+function init() {
+  // * 표시 단어 정리
+  WORDS = RAW_WORDS.map(w => ({
+    ...w,
+    word: w.word.replace(/^\*+\s*/, '').trim(),
+    synonyms: w.synonyms.replace(/,\s*,/g, ',').trim()
+  }));
+
+  // 유효 단어만 (synonyms 있는 경우 C타입 가능)
+  document.getElementById('total-count').textContent = WORDS.length;
+  const units = new Set(WORDS.map(w => w.unit.split('-')[0]));
+  document.getElementById('unit-count').textContent = units.size;
+  updateRetryBtn();
+}
+
+function updateRetryBtn() {
+  const saved = getSavedWrong();
+  const btn = document.getElementById('retry-btn');
+  document.getElementById('retry-count').textContent = saved.length;
+  document.getElementById('wrong-count-home').textContent = saved.length;
+  btn.classList.toggle('hidden', saved.length === 0);
+}
+
+function getSavedWrong() {
+  try { return JSON.parse(localStorage.getItem('abs_wrong') || '[]'); } catch { return []; }
+}
+
+function saveWrong(words) {
+  try { localStorage.setItem('abs_wrong', JSON.stringify(words)); } catch {}
+}
+
+// ── 유형 토글 ──
+function toggleType(el) {
+  const t = el.dataset.type;
+  if (selectedTypes.has(t)) {
+    if (selectedTypes.size === 1) return; // 최소 1개
+    selectedTypes.delete(t);
+    el.classList.remove('selected');
+  } else {
+    selectedTypes.add(t);
+    el.classList.add('selected');
+  }
+}
+
+// ── 문제 수 선택 ──
+function selectCount(el, n) {
+  document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedCount = n;
+}
+
+// ── 퀴즈 시작 ──
+function startQuiz(retry) {
+  isRetryMode = retry;
+  let pool;
+  if (retry) {
+    const saved = getSavedWrong();
+    if (saved.length === 0) return;
+    pool = saved.map(sw => WORDS.find(w => w.word === sw.word && w.unit === sw.unit)).filter(Boolean);
+    if (pool.length === 0) { alert('오답 단어를 불러올 수 없습니다.'); return; }
+  } else {
+    pool = [...WORDS];
+  }
+
+  // 유형 필터: C타입은 synonyms가 있는 단어만
+  const validC = pool.filter(w => w.synonyms && w.synonyms.length > 2);
+
+  // 퀴즈 아이템 생성
+  let items = [];
+  pool.forEach(w => {
+    if (selectedTypes.has('A')) items.push({ word: w, type: 'A' });
+    if (selectedTypes.has('B')) items.push({ word: w, type: 'B' });
+    if (selectedTypes.has('C') && w.synonyms && w.synonyms.length > 2)
+      items.push({ word: w, type: 'C' });
+  });
+
+  // 셔플
+  items = shuffle(items);
+  if (selectedCount > 0) items = items.slice(0, selectedCount);
+
+  quizQueue = items;
+  currentIdx = 0;
+  correctCount = 0;
+  wrongWords = [];
+
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+// ── 문제 렌더링 ──
+function renderQuestion() {
+  const item = quizQueue[currentIdx];
+  const { word: w, type } = item;
+  const total = quizQueue.length;
+
+  // 진행바
+  document.getElementById('q-label').textContent = `문제 ${currentIdx+1} / ${total}`;
+  document.getElementById('score-label').textContent = `맞춤: ${correctCount}`;
+  document.getElementById('progress-fill').style.width = `${(currentIdx/total)*100}%`;
+
+  // 배지
+  const typeInfo = { A: '📖 Type A · 뜻→단어', B: '🔤 Type B · 단어→뜻', C: '🔁 Type C · 유사어→뜻' };
+  document.getElementById('type-badge').textContent = typeInfo[type];
+  document.getElementById('unit-badge').textContent = `📌 ${w.unit}강`;
+
+  // 문제 카드
+  const qText = document.getElementById('question-text');
+  const qHint = document.getElementById('question-hint');
+  const synDisplay = document.getElementById('synonym-display');
+
+  if (type === 'A') {
+    qText.textContent = w.meaning;
+    qHint.textContent = '위 뜻에 해당하는 영단어를 고르세요';
+    synDisplay.textContent = '';
+  } else if (type === 'B') {
+    qText.textContent = w.word;
+    qHint.textContent = '위 단어의 뜻을 고르세요';
+    synDisplay.textContent = '';
+  } else {
+    // C: 유사어 표시
+    qText.textContent = w.synonyms;
+    qHint.textContent = '위 유사어(동의어)의 뜻을 고르세요';
+    synDisplay.textContent = '';
+  }
+
+  // 오답 북마크 표시
+  const saved = getSavedWrong();
+  const isBookmarked = saved.some(s => s.word === w.word && s.unit === w.unit);
+  const bookmarkIcon = document.getElementById('bookmark-icon');
+  bookmarkIcon.style.display = isBookmarked ? 'block' : 'none';
+
+  // 선지 생성
+  const choices = makeChoices(w, type);
+  const grid = document.getElementById('choices-grid');
+  grid.innerHTML = '';
+  choices.forEach((c, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    const nums = ['①','②','③','④'];
+    btn.innerHTML = `<span class="choice-num">${nums[i]}</span><span>${c.text}</span>`;
+    btn.onclick = () => checkAnswer(c.correct, btn, w, type, choices);
+    grid.appendChild(btn);
+  });
+
+  // 피드백 리셋
+  const fb = document.getElementById('feedback-bar');
+  fb.className = 'feedback-bar';
+  document.getElementById('next-btn').className = 'next-btn';
+
+  // 애니메이션
+  const qCard = document.getElementById('question-card');
+  qCard.classList.remove('new');
+  void qCard.offsetWidth;
+  qCard.classList.add('new');
+}
+
+// ── 선지 생성 ──
+function makeChoices(w, type) {
+  let correct, getDistractor;
+
+  if (type === 'A') {
+    correct = w.word;
+    getDistractor = (d) => d.word;
+  } else if (type === 'B') {
+    correct = w.meaning;
+    getDistractor = (d) => d.meaning;
+  } else {
+    correct = w.meaning;
+    getDistractor = (d) => d.meaning;
+  }
+
+  // 오답 후보: 같은 강 우선, 없으면 전체
+  let pool = WORDS.filter(x => x.word !== w.word || x.unit !== w.unit);
+  if (type === 'C') pool = pool.filter(x => x.synonyms && x.synonyms.length > 2);
+
+  // 오답 3개 선택 (중복 방지)
+  const distractors = [];
+  const seen = new Set([correct]);
+  const shuffled = shuffle(pool);
+  for (const d of shuffled) {
+    const val = getDistractor(d);
+    if (!seen.has(val)) {
+      seen.add(val);
+      distractors.push({ text: val, correct: false });
+      if (distractors.length === 3) break;
+    }
+  }
+
+  const all = [{ text: correct, correct: true }, ...distractors];
+  return shuffle(all);
+}
+
+// ── 정답 확인 ──
+function checkAnswer(isCorrect, clickedBtn, w, type, choices) {
+  const btns = document.querySelectorAll('.choice-btn');
+  btns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback-bar');
+  const fbText = document.getElementById('feedback-text');
+  const fbAnswer = document.getElementById('feedback-answer');
+
+  // 정답 버튼 표시
+  btns.forEach(b => {
+    const text = b.querySelector('span:last-child').textContent;
+    const ch = choices.find(c => c.text === text);
+    if (ch && ch.correct) b.classList.add('correct');
+  });
+
+  if (isCorrect) {
+    correctCount++;
+    clickedBtn.classList.add('correct');
+    fb.className = 'feedback-bar ok show';
+    fbText.textContent = '🎉 정답!';
+    fbAnswer.textContent = `${w.unit}강 | ${w.word} = ${w.meaning}`;
+  } else {
+    clickedBtn.classList.add('wrong');
+    fb.className = 'feedback-bar ng show';
+    fbText.textContent = '❌ 오답!';
+    fbAnswer.textContent = `정답: ${type === 'A' ? w.word : w.meaning} (${w.unit}강)`;
+    // 오답 북마크
+    addToWrong(w);
+    wrongWords.push(w);
+    document.getElementById('bookmark-icon').style.display = 'block';
+  }
+
+  document.getElementById('next-btn').className = 'next-btn show';
+  document.getElementById('score-label').textContent = `맞춤: ${correctCount}`;
+}
+
+// ── 다음 문제 ──
+function nextQuestion() {
+  currentIdx++;
+  if (currentIdx >= quizQueue.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+// ── 결과 ──
+function showResult() {
+  const total = quizQueue.length;
+  const pct = Math.round((correctCount / total) * 100);
+
+  document.getElementById('score-pct').textContent = pct + '%';
+  document.getElementById('score-circle').style.setProperty('--pct', pct + '%');
+  document.getElementById('r-correct').textContent = correctCount;
+  document.getElementById('r-wrong').textContent = total - correctCount;
+  document.getElementById('r-total').textContent = total;
+
+  const msgs = [
+    [90, '🏆 완벽해요!', '최상위권 실력입니다!'],
+    [70, '👏 잘했어요!', '조금만 더 하면 완벽!'],
+    [50, '💪 노력 중!', '오답 복습으로 점프업!'],
+    [0,  '📚 더 연습해요', '오답 집중 복습이 필요해요']
+  ];
+  const [,title,sub] = msgs.find(([t]) => pct >= t);
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-sub').textContent = sub;
+
+  // 오답 목록
+  const wList = document.getElementById('wrong-list');
+  wList.innerHTML = '';
+  const unique = [...new Map(wrongWords.map(w => [w.word+w.unit, w])).values()];
+  if (unique.length === 0) {
+    document.getElementById('wrong-section').innerHTML = '<div style="text-align:center;color:#10b981;padding:20px">✅ 오답 없음! 완벽합니다!</div>';
+  } else {
+    unique.forEach(w => {
+      const el = document.createElement('div');
+      el.className = 'wrong-item';
+      el.innerHTML = `
+        <div class="wrong-word">${w.word} <span style="font-size:11px;color:#6b7280">[${w.unit}강]</span></div>
+        <div class="wrong-detail">뜻: ${w.meaning}</div>
+        <div class="wrong-synonyms">유사어: ${w.synonyms || '—'}</div>
+      `;
+      wList.appendChild(el);
+    });
+  }
+
+  // 재시험 버튼
+  const saved = getSavedWrong();
+  document.getElementById('retry-result-btn').style.display = saved.length > 0 ? 'block' : 'none';
+
+  showScreen('screen-result');
+  updateRetryBtn();
+}
+
+// ── 오답 저장 ──
+function addToWrong(w) {
+  const saved = getSavedWrong();
+  if (!saved.find(s => s.word === w.word && s.unit === w.unit)) {
+    saved.push({ word: w.word, unit: w.unit });
+    saveWrong(saved);
+  }
+}
+
+// ── 화면 전환 ──
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  showScreen('screen-home');
+  updateRetryBtn();
+}
+
+// ── 셔플 ──
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ── 실행 ──
+init();
+</script>
+</body>
+</html>
